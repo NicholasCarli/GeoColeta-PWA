@@ -405,7 +405,6 @@ function App() {
               ['Bairro', active.bairro], ['Quadra', 'Q-' + active.quadra], ['Inscrição', active.inscription],
               ['Situação da coleta', collectionLabels[activeStatus]], ['Sincronização', activeRecord ? statusLabels[activeRecord.status] : activeStatus === 'validated' ? 'Sem pendência local' : 'Sem registro finalizado'],
             ].map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></section>
-            <div className="location-placeholder"><MapPin size={23} /><div><strong>{active.address}, {active.number}</strong><p>Localização textual disponível. O mapa não faz parte desta versão.</p></div></div>
             {data.drafts[active.id] && <Banner type="warning" title="Você tem um rascunho">Continue de onde parou. Os campos foram mantidos.</Banner>}
             {activeStatus === 'validated' && <Banner title="Coleta validada">Esta coleta já foi validada pela administração e está disponível somente para consulta.</Banner>}
             {activeStatus === 'returned' && <Banner type="error" title="Correção solicitada">{activeRecord?.returnReason || 'Revise os dados informados e finalize a coleta novamente.'}</Banner>}
